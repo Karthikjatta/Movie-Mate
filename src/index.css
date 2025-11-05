@@ -1,0 +1,401 @@
+:root {
+  /* New Light Color Palette */
+  --bg-dark: hsl(
+    220 59% 91%
+  ); /* Used for the main body background, darker than 'bg' */
+  --bg: hsl(
+    220 100% 97%
+  ); /* Used for components like .box background, default background */
+  --bg-light: hsl(220 100% 100%); /* Not strictly used here, but good to keep */
+  --text: hsl(226 85% 7%); /* Main dark text color */
+  --text-muted: hsl(220 26% 31%); /* Secondary, muted text color */
+  --highlight: hsl(
+    220 100% 100%
+  ); /* White/light color for elements on primary background */
+  --border: hsl(220 19% 53%); /* Darker border/separator color */
+  --border-muted: hsl(220 27% 65%); /* Lighter border/separator color */
+  --primary: hsl(221 49% 33%); /* Main accent color (dark blue/indigo) */
+  --secondary: hsl(
+    44 100% 14%
+  ); /* Secondary accent color (dark yellow/brown) - used for contrast/active states */
+  --danger: hsl(9 21% 41%); /* Danger/Delete color (dark red/brown) */
+  --warning: hsl(52 23% 34%);
+  --success: hsl(147 19% 36%);
+  --info: hsl(217 22% 41%);
+
+  /* Mappings for convenience, adapting to the new light theme structure:
+   --color-primary -> --primary (Main Nav Bar, Add Button)
+   --color-primary-light -> A lighter/contrasting primary color, using --bg-dark for Search background
+   --color-text -> --text (Main Text, Dark)
+   --color-text-dark -> --text-muted (Muted Text)
+   --color-background-100 -> --bg (Lighter component background)
+   --color-background-500 -> --bg-dark (Box background, slightly darker than 100)
+   --color-background-900 -> --bg-dark (Main Body background)
+   --color-red -> --danger (Delete Button)
+   --color-red-dark -> A darker version of danger, use a slightly darker danger color.
+  */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  /* Changed from dark text to dark background to light background and dark text */
+  color: var(--text);
+  background-color: var(--bg-dark);
+  padding: 2.4rem;
+}
+
+/* ******* */
+
+.nav-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  height: 7.2rem;
+  padding: 0 3.2rem;
+  /* Use primary color for nav bar */
+  background-color: var(--primary);
+  border-radius: 0.9rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Added subtle shadow for depth */
+}
+
+.main {
+  margin-top: 2.4rem;
+  /* Keep calculation */
+  height: calc(100vh - 7.2rem - 3 * 2.4rem);
+  display: flex;
+  gap: 2.4rem;
+  justify-content: center;
+}
+
+.box {
+  width: 42rem;
+  max-width: 42rem;
+  /* Use 'bg' for a slightly lighter box background */
+  background-color: var(--bg);
+  border-radius: 0.9rem;
+  overflow: scroll;
+  position: relative;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05); /* Added subtle shadow for lift */
+  border: 1px solid var(--border-muted); /* Added subtle border */
+}
+
+.loader {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 4.8rem;
+  color: var(--primary); /* Highlight loader text */
+}
+
+.error {
+  text-align: center;
+  font-size: 2rem;
+  padding: 4.8rem;
+  color: var(--danger); /* Use danger color for errors */
+}
+
+/* ******* */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo span {
+  font-size: 3.2rem;
+  color: var(--highlight); /* Icon on primary background */
+}
+
+.logo h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--highlight); /* White text on primary background */
+}
+
+.search {
+  justify-self: center;
+  border: none;
+  padding: 1.1rem 1.6rem;
+  font-size: 1.8rem;
+  border-radius: 0.7rem;
+  width: 40rem;
+  transition: all 0.3s;
+  /* Text remains dark, but will be on a light background */
+  color: var(--text);
+
+  /* Use bg-dark for the search input background to provide contrast against the primary nav-bar */
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-muted); /* Added border */
+}
+
+.search::placeholder {
+  color: var(--text-muted); /* Muted text for placeholder */
+}
+
+.search:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--secondary); /* Highlight focus with secondary color */
+  transform: translateY(-2px);
+}
+
+.num-results {
+  justify-self: end;
+  font-size: 1.8rem;
+  color: var(--highlight); /* White text on primary background */
+}
+
+.btn-toggle {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  height: 2.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  /* Use bg-dark for the button background for contrast */
+  background-color: var(--bg-dark);
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.list {
+  list-style: none;
+  padding: 0.8rem 0;
+  overflow: scroll;
+}
+
+.list-watched {
+  height: calc(100% - 9rem);
+}
+
+.list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 2.4rem;
+  font-size: 1.6rem;
+  align-items: center;
+
+  padding: 1.6rem 3.2rem;
+  /* Use muted border color */
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.list.list-movies li {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.list.list-movies li:hover {
+  /* Use bg-dark for hover effect, contrasting with the 'bg' box */
+  background-color: var(--bg-dark);
+}
+
+.list img {
+  width: 100%;
+  grid-row: 1 / -1;
+  border-radius: 0.4rem; /* Added small border radius to images */
+}
+
+.list h3 {
+  font-size: 1.8rem;
+  color: var(--primary); /* Highlight movie titles */
+}
+
+.list div {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.list p {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-muted); /* Muted color for metadata */
+}
+
+.btn-delete {
+  position: absolute;
+  right: 2.4rem;
+
+  height: 1.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  /* Use danger color for delete button */
+  background-color: var(--danger);
+  color: var(--highlight); /* White text on danger background */
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-delete:hover {
+  /* Use a slightly darker color for hover, which 'danger' already is a good starting point. Adjusting for a visual change. */
+  background-color: hsl(9 30% 30%); /* Darker than original danger */
+}
+
+/* ******* */
+
+.summary {
+  padding: 2.2rem 3.2rem 1.8rem 3.2rem;
+  border-radius: 0.9rem;
+  /* Use a slightly darker background for the summary box */
+  background-color: var(--bg-dark);
+  box-shadow: 0 1.2rem 2.4rem rgba(0, 0, 0, 0.05); /* Lighter shadow */
+}
+
+.summary h2 {
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+  color: var(--primary);
+}
+
+.summary div {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.summary p {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text);
+}
+
+/* ******* */
+
+.details {
+  line-height: 1.4;
+  font-size: 1.4rem;
+}
+
+.details header {
+  display: flex;
+}
+
+.details section {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.details img {
+  width: 33%;
+}
+
+.details-overview {
+  width: 100%;
+  padding: 2.4rem 3rem;
+  /* Use bg-dark for the overview background */
+  background-color: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.details-overview h2 {
+  font-size: 2.4rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.1;
+  color: var(--primary); /* Highlight title */
+}
+
+.details-overview p {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-muted);
+}
+
+.rating {
+  /* Use bg-dark for a subtle contrast inside the main box (bg) */
+  background-color: var(--bg-dark);
+  border-radius: 0.9rem;
+  padding: 2rem 2.4rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  border: 1px solid var(--border-muted); /* Added subtle border */
+}
+
+.btn-add {
+  /* Use primary color for the main call to action button */
+  background-color: var(--primary);
+  color: var(--highlight); /* White text on primary background */
+  border: none;
+  border-radius: 10rem;
+  font-size: 1.4rem;
+  padding: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-add:hover {
+  /* Use a slightly darker primary for hover */
+  background-color: hsl(221 49% 25%);
+}
+
+.seconds {
+  /* Use bg-dark for the background */
+  background-color: var(--bg-dark);
+  width: 8rem;
+  border-radius: 10rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.4rem;
+  margin-top: 2.4rem;
+  color: var(--primary);
+  border: 1px solid var(--border-muted); /* Added subtle border */
+}
+
+.btn-back {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  height: 3.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  /* Use highlight background and primary text/color */
+  background-color: var(--highlight);
+  color: var(--primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Slightly toned down shadow */
+  font-family: sans-serif;
+  font-size: 2.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
